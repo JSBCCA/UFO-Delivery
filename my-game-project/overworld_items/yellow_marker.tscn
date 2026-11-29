@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cyrf4c7ac46rg"]
+
+[ext_resource type="Script" uid="uid://rhaums2rtgve" path="res://overworld_items/yellow_marker.gd" id="1_nr3km"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xvki3"]
+albedo_color = Color(0.9999996, 0.848256, 0.1784445, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_v31tw"]
+material = SubResource("StandardMaterial3D_xvki3")
+inner_radius = 3.3
+outer_radius = 3.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8oc6l"]
+transparency = 1
+blend_mode = 1
+albedo_color = Color(0.6431373, 0.6, 0.29803923, 0.15686275)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4gjug"]
+material = SubResource("StandardMaterial3D_8oc6l")
+top_radius = 3.3
+bottom_radius = 3.3
+height = 11.8125
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_8oc6l"]
+height = 11.423828
+radius = 2.4311523
+
+[node name="YellowMarker" type="Node3D" unique_id=1026117738]
+script = ExtResource("1_nr3km")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1601746705]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=1040863227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.044799805, 0)
+mesh = SubResource("TorusMesh_v31tw")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Area3D" unique_id=1125976087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.884902, 0)
+mesh = SubResource("CylinderMesh_4gjug")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2144645485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.683055, 0)
+shape = SubResource("CylinderShape3D_8oc6l")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_body_entered"]

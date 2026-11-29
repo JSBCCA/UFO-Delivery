@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="Inv" format=3 uid="uid://d2id1t8ajdl0"]
+
+[ext_resource type="Script" uid="uid://dg40rv36gk8qp" path="res://inventory/inventory.gd" id="2_bm6gn"]
+[ext_resource type="Script" uid="uid://c67gbkirp0qld" path="res://inventory/inventory_slot.gd" id="2_g8gqn"]
+
+[sub_resource type="Resource" id="Resource_6n5tk"]
+script = ExtResource("2_g8gqn")
+metadata/_custom_type_script = "uid://c67gbkirp0qld"
+
+[sub_resource type="Resource" id="Resource_uebyi"]
+script = ExtResource("2_g8gqn")
+metadata/_custom_type_script = "uid://c67gbkirp0qld"
+
+[sub_resource type="Resource" id="Resource_fsjip"]
+script = ExtResource("2_g8gqn")
+metadata/_custom_type_script = "uid://c67gbkirp0qld"
+
+[sub_resource type="Resource" id="Resource_1ris8"]
+script = ExtResource("2_g8gqn")
+metadata/_custom_type_script = "uid://c67gbkirp0qld"
+
+[sub_resource type="Resource" id="Resource_n86j7"]
+script = ExtResource("2_g8gqn")
+metadata/_custom_type_script = "uid://c67gbkirp0qld"
+
+[sub_resource type="Resource" id="Resource_pfdgd"]
+script = ExtResource("2_g8gqn")
+metadata/_custom_type_script = "uid://c67gbkirp0qld"
+
+[sub_resource type="Resource" id="Resource_iobeb"]
+script = ExtResource("2_g8gqn")
+metadata/_custom_type_script = "uid://c67gbkirp0qld"
+
+[sub_resource type="Resource" id="Resource_8v4yc"]
+script = ExtResource("2_g8gqn")
+metadata/_custom_type_script = "uid://c67gbkirp0qld"
+
+[sub_resource type="Resource" id="Resource_e7lgh"]
+script = ExtResource("2_g8gqn")
+metadata/_custom_type_script = "uid://c67gbkirp0qld"
+
+[sub_resource type="Resource" id="Resource_oqieg"]
+script = ExtResource("2_g8gqn")
+metadata/_custom_type_script = "uid://c67gbkirp0qld"
+
+[sub_resource type="Resource" id="Resource_2sewp"]
+script = ExtResource("2_g8gqn")
+metadata/_custom_type_script = "uid://c67gbkirp0qld"
+
+[sub_resource type="Resource" id="Resource_ibwlc"]
+script = ExtResource("2_g8gqn")
+metadata/_custom_type_script = "uid://c67gbkirp0qld"
+
+[resource]
+script = ExtResource("2_bm6gn")
+slots = Array[ExtResource("2_g8gqn")]([SubResource("Resource_6n5tk"), SubResource("Resource_uebyi"), SubResource("Resource_fsjip"), SubResource("Resource_1ris8"), SubResource("Resource_n86j7"), SubResource("Resource_pfdgd"), SubResource("Resource_iobeb"), SubResource("Resource_8v4yc"), SubResource("Resource_e7lgh"), SubResource("Resource_oqieg"), SubResource("Resource_2sewp"), SubResource("Resource_ibwlc")])
+metadata/_custom_type_script = "uid://dg40rv36gk8qp"

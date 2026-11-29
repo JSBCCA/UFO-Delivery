@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://b86m37dqxk1v8"]
+
+[ext_resource type="Script" uid="uid://chqdjhm8f7dij" path="res://scenes/game_over.gd" id="1_bb2ko"]
+[ext_resource type="Texture2D" uid="uid://bysarp1cu1w2" path="res://textures/Gray BG.jpg" id="2_xh1nx"]
+
+[node name="GameWon" type="Control" unique_id=77941244]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 575.0
+offset_top = 324.0
+offset_right = 615.0
+offset_bottom = 364.0
+script = ExtResource("1_bb2ko")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1060258160]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1513222934]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -174.0
+offset_top = -94.0
+offset_right = 174.0
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=384935879]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "You Win!"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=192763668]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Play again?"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=596867612]
+scale = Vector2(10, 10)
+texture = ExtResource("2_xh1nx")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=359914907]
+zoom = Vector2(1.5, 1.5)
+
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Button" to="." method="_on_button_pressed"]

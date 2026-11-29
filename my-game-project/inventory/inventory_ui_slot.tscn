@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dq1cjj7xrni5q"]
+
+[ext_resource type="Script" uid="uid://bg672dhnugocb" path="res://inventory/inventory_ui_slot.gd" id="1_6n5tk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jtei1"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0, 0, 0.5568628)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="inventory_UI_slot" type="Button" unique_id=1771034840]
+custom_minimum_size = Vector2(40, 40)
+offset_right = 40.0
+offset_bottom = 40.0
+focus_mode = 0
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jtei1")
+script = ExtResource("1_6n5tk")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1032701985]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="CenterContainer" unique_id=115766534]
+layout_mode = 2
+
+[node name="item_display" type="Sprite2D" parent="CenterContainer/Panel" unique_id=2041404900]
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

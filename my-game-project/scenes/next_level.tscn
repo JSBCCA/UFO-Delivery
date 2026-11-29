@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://dxicjtjrkn21"]
+
+[ext_resource type="Texture2D" uid="uid://bysarp1cu1w2" path="res://textures/Gray BG.jpg" id="1_rf0ph"]
+[ext_resource type="Script" uid="uid://cihxin16r3f3j" path="res://scenes/next_level.gd" id="1_sd4vo"]
+
+[node name="NextLevel" type="Control" unique_id=2138037438]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 575.0
+offset_top = 324.0
+offset_right = 615.0
+offset_bottom = 364.0
+script = ExtResource("1_sd4vo")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1172839753]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=78295536]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -312.0
+offset_top = -64.0
+offset_right = 312.0
+offset_bottom = 81.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1990617622]
+layout_mode = 2
+theme_override_font_sizes/font_size = 58
+text = "Loading next level..."
+horizontal_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=268799577]
+scale = Vector2(10, 10)
+texture = ExtResource("1_rf0ph")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1670657654]
+zoom = Vector2(1.5, 1.5)

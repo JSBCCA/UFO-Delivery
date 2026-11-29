@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://buwyritn2amgc"]
+
+[ext_resource type="Script" uid="uid://bx1wikc2uy8ec" path="res://overworld_items/ore.gd" id="1_52qyt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ie18w"]
+albedo_color = Color(0.78458995, 0.22236371, 0.90331745, 1)
+emission_enabled = true
+emission = Color(0.75028753, 0.00040968895, 0.744866, 1)
+emission_energy_multiplier = 16.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_wc3wj"]
+material = SubResource("StandardMaterial3D_ie18w")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4gjug"]
+radius = 0.6596579
+
+[node name="Ore" type="Area3D" unique_id=1083252966]
+script = ExtResource("1_52qyt")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1180601252]
+mesh = SubResource("SphereMesh_wc3wj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1133475110]
+shape = SubResource("SphereShape3D_4gjug")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

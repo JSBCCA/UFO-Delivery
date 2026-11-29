@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://ufmfqd5mucvy"]
+
+[ext_resource type="Script" uid="uid://bsfmey7yiqlr1" path="res://overworld_items/blue_marker.gd" id="1_i2ks3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xvki3"]
+albedo_color = Color(0, 0, 1, 1)
+
+[sub_resource type="TorusMesh" id="TorusMesh_v31tw"]
+material = SubResource("StandardMaterial3D_xvki3")
+inner_radius = 6.8
+outer_radius = 7.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8oc6l"]
+transparency = 1
+blend_mode = 1
+albedo_color = Color(0.05490196, 0.6156863, 0.9882353, 0.16862746)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4gjug"]
+material = SubResource("StandardMaterial3D_8oc6l")
+top_radius = 6.8
+bottom_radius = 6.8
+height = 225.75584
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ie18w"]
+albedo_color = Color(0.81063575, 0.53006655, 0.31256232, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4gjug"]
+material = SubResource("StandardMaterial3D_ie18w")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ie18w"]
+
+[node name="BlueMarker" type="Node3D" unique_id=1026117738]
+script = ExtResource("1_i2ks3")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1601746705]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=1040863227]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.044799805, 0)
+mesh = SubResource("TorusMesh_v31tw")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Area3D" unique_id=1125976087]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 112.829506, 0)
+mesh = SubResource("CylinderMesh_4gjug")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Area3D" unique_id=225549175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.23349, 0)
+mesh = SubResource("BoxMesh_4gjug")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=501948961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.2393084, 0)
+shape = SubResource("BoxShape3D_ie18w")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_body_entered"]
