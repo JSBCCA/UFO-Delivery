@@ -1,7 +1,9 @@
 extends CharacterBody3D
 
+# Player var
 @onready var player = %player
 
+# Handle movement, gravity, chasing player, defeating player on collision
 func _physics_process(delta: float) -> void:
 	var diff = (player.global_position - self.global_position).normalized()
 	
@@ -23,5 +25,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		move_and_slide()
 
+# To call the Game Over screen after colliding with the player
 func game_over():
 	get_tree().change_scene_to_file("res://scenes/game_over.tscn")

@@ -1,7 +1,10 @@
 extends Node3D
 
+# Player var
 @onready var player = %player
 
+# If the player reaches the yellow marker/delivery location, move to next level
+# If it's the last level, call the "Game won" screen and end the game
 func _on_body_entered(body: Node3D) -> void:
 	player.display_message()
 	player.textbox.text = "Delivery Successful!"

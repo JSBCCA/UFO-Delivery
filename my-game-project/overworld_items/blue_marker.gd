@@ -1,8 +1,11 @@
 extends Node3D
 
+# Player var
 @onready var player = %player
+# Yellow marker/delivery location var
 @onready var yellow_marker = $"../YellowMarker"
 
+# If blue marker/delivery package reached, start the delivery sequence
 func _on_body_entered(body: Node3D) -> void:
 	if body == player:
 		spawn_yellow_marker()
@@ -10,6 +13,7 @@ func _on_body_entered(body: Node3D) -> void:
 		await get_tree().create_timer(.3).timeout
 		queue_free()
 
+# Summon the yellow marker/delivery location (location depends on the current level)
 func spawn_yellow_marker():
 	if GameState.level == 1:
 		yellow_marker.global_position = Vector3(15, 0, 19.5)
